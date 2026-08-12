@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transportes Lila S. de R.L. — Marcala ⇄ Tegucigalpa</title>
+<style>
+  :root {
+    --pine: #1F2C6E;
+    --pine-dark: #131B47;
+    --brass: #D4A62A;
+    --paper: #F6F4EE;
+    --paper-line: #E3DFD2;
+    --ink: #241F1A;
+    --rust: #B5222A;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Georgia', 'Iowan Old Style', serif;
+    line-height: 1.5;
+  }
+
+  .eyebrow {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--brass);
+    font-weight: 700;
+  }
+
+  header.hero {
+    background: var(--pine);
+    color: var(--paper);
+    padding: 4.5rem 1.5rem 3.5rem;
+    text-align: center;
+    position: relative;
+    border-bottom: 6px solid var(--brass);
+  }
+
+  header.hero .logo { width: 92px; height: 92px; object-fit: contain; margin-bottom: 1.1rem; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.35)); }
+  header.hero .eyebrow { color: #E9D48C; margin-bottom: 1rem; }
+  header.hero { background: linear-gradient(160deg, var(--pine) 0%, var(--pine-dark) 100%); }
+  header.hero::after {
+    content: "";
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--brass), var(--rust), var(--brass));
+  }
+
+  header.hero h1 {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 6vw, 3.4rem);
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    line-height: 1.05;
+  }
+
+  header.hero .legal {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.95rem;
+    color: #C9D6CD;
+    margin-top: 0.6rem;
+    font-weight: 400;
+  }
+
+  /* Tablero de salidas — el elemento distintivo, inspirado en el tablero físico de la terminal */
+  .board-wrap { max-width: 720px; margin: -2.2rem auto 0; padding: 0 1.25rem; position: relative; z-index: 2; }
+
+  .board {
+    background: var(--pine-dark);
+    border: 3px solid var(--brass);
+    border-radius: 4px;
+    box-shadow: 0 18px 34px rgba(16, 38, 29, 0.35);
+    overflow: hidden;
+  }
+
+  .board-title {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brass);
+    background: rgba(0,0,0,0.18);
+    padding: 0.7rem 1.2rem;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .board-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.1rem 1.4rem;
+    color: var(--paper);
+    font-family: 'Courier New', monospace;
+  }
+
+  .board-row + .board-row { border-top: 1px dashed rgba(245,240,230,0.18); }
+
+  .board-row .city { font-size: clamp(1.05rem, 3.2vw, 1.4rem); font-weight: 700; letter-spacing: 0.02em; }
+  .board-row .city.dest { text-align: right; }
+  .board-row .arrow { color: var(--brass); font-size: 1.3rem; }
+
+  main { max-width: 720px; margin: 0 auto; padding: 3.5rem 1.5rem 4.5rem; }
+
+  section + section { margin-top: 3rem; }
+
+  .section-label {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rust);
+    font-weight: 700;
+    margin-bottom: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .section-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--paper-line);
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 560px) {
+    .info-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .info-card {
+    background: #FFFFFF;
+    border: 1px solid var(--paper-line);
+    border-left: 4px solid var(--brass);
+    padding: 1.3rem 1.4rem;
+  }
+
+  .info-card .label {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pine);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .info-card .value { font-size: 1.05rem; }
+  .info-card a { color: var(--pine); text-decoration: none; border-bottom: 1px solid var(--brass); }
+
+  .route-strip {
+    background: var(--pine);
+    color: var(--paper);
+    padding: 1.6rem 1.5rem;
+    text-align: center;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  .route-strip .route-name {
+    font-size: clamp(1.1rem, 3.6vw, 1.5rem);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  .route-strip .route-note {
+    font-size: 0.85rem;
+    color: #C9D6CD;
+    margin-top: 0.4rem;
+  }
+
+  footer {
+    text-align: center;
+    padding: 2rem 1.5rem 3rem;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.78rem;
+    color: #8A8371;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img src="logo.png" alt="Transportes Lila" class="logo">
+  <div class="eyebrow">Terminal de Transporte Interurbano · Marcala, La Paz</div>
+  <h1>Transportes Lila</h1>
+  <div class="legal">S. de R.L.</div>
+</header>
+
+<div class="board-wrap">
+  <div class="board">
+    <div class="board-title">
+      <span>Ruta autorizada</span>
+      <span>Salidas diarias</span>
+    </div>
+    <div class="board-row">
+      <span class="city orig">Marcala</span>
+      <span class="arrow">⇄</span>
+      <span class="city dest">Tegucigalpa</span>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section>
+    <div class="section-label">Contacto</div>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="label">Teléfono</div>
+        <div class="value"><a href="tel:+50493733025">+504 9373-3025</a></div>
+      </div>
+      <div class="info-card">
+        <div class="label">Oficina</div>
+        <div class="value">Terminal de Transporte Interurbano, Barrio Campo Colón, Marcala, La Paz, Honduras</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Ruta</div>
+    <div class="route-strip">
+      <div class="route-name">Marcala — Tegucigalpa y viceversa</div>
+      <div class="route-note">Consulta horarios de salida directamente en nuestra oficina</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Empresa de Transportes Lila S. de R.L. · Marcala, La Paz, Honduras
+</footer>
+
+</body>
+</html>
